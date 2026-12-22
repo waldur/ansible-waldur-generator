@@ -602,11 +602,14 @@ class CrudPlugin(BasePlugin):
             # We can only infer fields if the update operation has a request body schema.
             if update_operation.model_schema:
                 schema = update_operation.model_schema
-                # The updatable fields are all properties in the schema that are NOT read-only.
+                # The updatable fields are all properties in the schema that are neither
+                # read-only nor write-only. The API never returns a write-only property,
+                # so the runner would see a difference, and send a PATCH, on every run.
                 inferred_fields = [
                     name
                     for name, prop in schema.get("properties", {}).items()
                     if not prop.get("readOnly", False)
+                    and not prop.get("writeOnly", False)
                 ]
                 if inferred_fields:
                     update_config["fields"] = inferred_fields
