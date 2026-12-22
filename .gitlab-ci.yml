@@ -112,6 +112,9 @@ Fetch OpenAPI schema:
       - script_failure
   variables:
     OPENAPI_SCHEMA_DEST: "inputs/waldur_api.yaml"
+    # The config follows mastermind's develop, so a new operation is missing from
+    # the last published schema until the next release.
+    OPENAPI_SCHEMA_FROM_DEVELOP: "true"
 
 Generate Collection:
   extends: .base_job
