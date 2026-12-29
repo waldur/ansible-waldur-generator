@@ -431,6 +431,11 @@ Publish Galaxy:
       - api_failure
       - script_failure
   rules:
+    # Publishing is paused after the December 2026 Ansible Galaxy security
+    # incident. Set GALAXY_PUBLISH_ENABLED to "true" in the CI/CD variables to
+    # resume it.
+    - if: '$GALAXY_PUBLISH_ENABLED != "true"'
+      when: never
     - if: '$SKIP_TESTS == "true" || $SKIP_TESTS == "yes"'
       when: never
     - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "schedule"'
